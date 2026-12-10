@@ -1,0 +1,181 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Synchronized Lyrics",
+  "scopeName": "source.lrc",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#timestamp-tag"
+    },
+    {
+      "include": "#typed-id-tag"
+    },
+    {
+      "include": "#standard-id-tag"
+    },
+    {
+      "include": "#custom-id-tag"
+    },
+    {
+      "include": "#section-marker"
+    },
+    {
+      "include": "#inline-word-timestamp"
+    },
+    {
+      "include": "#speaker-label"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.lrc",
+      "match": "^\\s*(?:#|//).*$"
+    },
+    "timestamp-tag": {
+      "name": "meta.timestamp.line.lrc",
+      "match": "(\\[)((?:\\d{1,2}:)?\\d{2}:\\d{2}(?:[\\.:]\\d{1,3})?)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.brackets.begin.lrc"
+        },
+        "2": {
+          "name": "constant.numeric.timestamp.lrc"
+        },
+        "3": {
+          "name": "punctuation.section.brackets.end.lrc"
+        }
+      }
+    },
+    "typed-id-tag": {
+      "patterns": [
+        {
+          "name": "meta.tag.metadata.offset.lrc",
+          "match": "(?i)(\\[)(offset)(:)\\s*([+-]?\\d+)\\s*(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.section.brackets.begin.lrc"
+            },
+            "2": {
+              "name": "keyword.other.metadata.lrc"
+            },
+            "3": {
+              "name": "punctuation.separator.key-value.lrc"
+            },
+            "4": {
+              "name": "constant.numeric.offset.lrc"
+            },
+            "5": {
+              "name": "punctuation.section.brackets.end.lrc"
+            }
+          }
+        },
+        {
+          "name": "meta.tag.metadata.length.lrc",
+          "match": "(?i)(\\[)(length)(:)\\s*((?:\\d{1,2}:)?\\d{2}:\\d{2}(?:[\\.:]\\d{1,3})?)\\s*(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.section.brackets.begin.lrc"
+            },
+            "2": {
+              "name": "keyword.other.metadata.lrc"
+            },
+            "3": {
+              "name": "punctuation.separator.key-value.lrc"
+            },
+            "4": {
+              "name": "constant.numeric.duration.lrc"
+            },
+            "5": {
+              "name": "punctuation.section.brackets.end.lrc"
+            }
+          }
+        }
+      ]
+    },
+    "standard-id-tag": {
+      "name": "meta.tag.metadata.standard.lrc",
+      "match": "(?i)(\\[)(ti|ar|al|au|lr|by|re|ve|lang|tool|key|bpm)(:)([^\\]]*)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.brackets.begin.lrc"
+        },
+        "2": {
+          "name": "keyword.other.metadata.lrc"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.lrc"
+        },
+        "4": {
+          "name": "string.unquoted.metadata.lrc"
+        },
+        "5": {
+          "name": "punctuation.section.brackets.end.lrc"
+        }
+      }
+    },
+    "custom-id-tag": {
+      "name": "meta.tag.metadata.custom.lrc",
+      "match": "(\\[)([a-zA-Z][a-zA-Z0-9_-]*)(:)([^\\]]*)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.brackets.begin.lrc"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.metadata.lrc"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.lrc"
+        },
+        "4": {
+          "name": "string.unquoted.metadata.lrc"
+        },
+        "5": {
+          "name": "punctuation.section.brackets.end.lrc"
+        }
+      }
+    },
+    "section-marker": {
+      "name": "entity.name.section.lrc",
+      "match": "^\\s*(\\[)([^\\]:]+)(\\])\\s*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.brackets.begin.lrc"
+        },
+        "2": {
+          "name": "entity.name.section.title.lrc"
+        },
+        "3": {
+          "name": "punctuation.section.brackets.end.lrc"
+        }
+      }
+    },
+    "inline-word-timestamp": {
+      "name": "meta.timestamp.word.lrc",
+      "match": "(<)((?:\\d{1,2}:)?\\d{2}:\\d{2}(?:[\\.:]\\d{1,3})?)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.lrc"
+        },
+        "2": {
+          "name": "support.constant.timestamp.word.lrc"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.lrc"
+        }
+      }
+    },
+    "speaker-label": {
+      "match": "(?:^|(?<=\\]\\s)|(?<=\\]))([A-Z][\\w\\s-]{0,24})(:)(?=\\s)",
+      "captures": {
+        "1": {
+          "name": "variable.other.speaker.lrc"
+        },
+        "2": {
+          "name": "punctuation.separator.speaker.lrc"
+        }
+      }
+    }
+  }
+}

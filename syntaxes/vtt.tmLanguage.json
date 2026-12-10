@@ -1,0 +1,444 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "WebVTT",
+  "scopeName": "source.vtt",
+  "patterns": [
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#note-block"
+    },
+    {
+      "include": "#style-block"
+    },
+    {
+      "include": "#region-block"
+    },
+    {
+      "include": "#timestamp-line"
+    },
+    {
+      "include": "#cue-timestamp"
+    },
+    {
+      "include": "#cue-tags"
+    },
+    {
+      "include": "#entities"
+    }
+  ],
+  "repository": {
+    "header": {
+      "name": "meta.header.vtt",
+      "begin": "^\\uFEFF?(WEBVTT)(?:[ \\t]+(.*))?$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.header.vtt"
+        },
+        "2": {
+          "name": "string.unquoted.header-description.vtt"
+        }
+      },
+      "end": "^\\s*$",
+      "patterns": [
+        {
+          "name": "meta.header.metadata.vtt",
+          "match": "^([A-Za-z][A-Za-z0-9_-]*)(:)\\s*(.+)$",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.header.vtt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.vtt"
+            },
+            "3": {
+              "name": "string.unquoted.header-value.vtt"
+            }
+          }
+        }
+      ]
+    },
+    "note-block": {
+      "name": "comment.block.note.vtt",
+      "begin": "^(NOTE)(?:$|\\s)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.note.vtt"
+        }
+      },
+      "end": "^\\s*$"
+    },
+    "style-block": {
+      "name": "meta.embedded.block.css.vtt",
+      "begin": "^(STYLE)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.style.vtt"
+        }
+      },
+      "end": "^\\s*$",
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    },
+    "region-block": {
+      "name": "meta.region.vtt",
+      "begin": "^(REGION)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.region.vtt"
+        }
+      },
+      "end": "^\\s*$",
+      "patterns": [
+        {
+          "match": "\\b(width|regionanchor|viewportanchor)(:)(\\d+(?:\\.\\d+)?%(?:,\\d+(?:\\.\\d+)?%)?)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.region.vtt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.vtt"
+            },
+            "3": {
+              "name": "constant.numeric.percentage.vtt"
+            }
+          }
+        },
+        {
+          "match": "\\b(lines)(:)(\\d+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.region.vtt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.vtt"
+            },
+            "3": {
+              "name": "constant.numeric.integer.vtt"
+            }
+          }
+        },
+        {
+          "match": "\\b(id|scroll)(:)(\\S+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.region.vtt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.vtt"
+            },
+            "3": {
+              "name": "constant.other.region-value.vtt"
+            }
+          }
+        }
+      ]
+    },
+    "timestamp-line": {
+      "name": "meta.timestamp.vtt",
+      "match": "^\\s*((?:\\d{2,}:)?[0-5]\\d:[0-5]\\d\\.\\d{3})\\s*(-->)\\s*((?:\\d{2,}:)?[0-5]\\d:[0-5]\\d\\.\\d{3})(.*)$",
+      "captures": {
+        "1": {
+          "name": "constant.numeric.timestamp.start.vtt"
+        },
+        "2": {
+          "name": "keyword.operator.arrow.vtt"
+        },
+        "3": {
+          "name": "constant.numeric.timestamp.end.vtt"
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "\\b(vertical)(:)(rl|lr)\\b",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.setting.vtt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.vtt"
+                },
+                "3": {
+                  "name": "support.constant.setting-value.vtt"
+                }
+              }
+            },
+            {
+              "match": "\\b(align)(:)(start|center|end|left|right)\\b",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.setting.vtt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.vtt"
+                },
+                "3": {
+                  "name": "support.constant.setting-value.vtt"
+                }
+              }
+            },
+            {
+              "match": "\\b(line|position|size)(:)(-?\\d+(?:\\.\\d+)?%?)(?:(,)(start|center|end|line-left|line-right))?",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.setting.vtt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.vtt"
+                },
+                "3": {
+                  "name": "constant.numeric.setting-value.vtt"
+                },
+                "4": {
+                  "name": "punctuation.separator.comma.vtt"
+                },
+                "5": {
+                  "name": "support.constant.setting-value.vtt"
+                }
+              }
+            },
+            {
+              "match": "\\b(region)(:)([^\\s]+)",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.setting.vtt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.vtt"
+                },
+                "3": {
+                  "name": "variable.other.region.vtt"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "cue-timestamp": {
+      "name": "meta.timestamp.inline.vtt",
+      "match": "(<)((?:\\d{2,}:)?[0-5]\\d:[0-5]\\d\\.\\d{3})(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.vtt"
+        },
+        "2": {
+          "name": "support.constant.timestamp.inline.vtt"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.vtt"
+        }
+      }
+    },
+    "cue-tags": {
+      "patterns": [
+        {
+          "name": "markup.bold.vtt",
+          "begin": "(<)(b)((?:\\.[\\w-]+)*)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "end": "(</)(b)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#cue-tags"
+            },
+            {
+              "include": "#cue-timestamp"
+            },
+            {
+              "include": "#entities"
+            }
+          ]
+        },
+        {
+          "name": "markup.italic.vtt",
+          "begin": "(<)(i)((?:\\.[\\w-]+)*)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "end": "(</)(i)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#cue-tags"
+            },
+            {
+              "include": "#cue-timestamp"
+            },
+            {
+              "include": "#entities"
+            }
+          ]
+        },
+        {
+          "name": "markup.underline.vtt",
+          "begin": "(<)(u)((?:\\.[\\w-]+)*)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "end": "(</)(u)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#cue-tags"
+            },
+            {
+              "include": "#cue-timestamp"
+            },
+            {
+              "include": "#entities"
+            }
+          ]
+        },
+        {
+          "name": "meta.tag.voice.vtt",
+          "match": "(<)(v)((?:\\.[\\w-]+)*)(?:\\s+([^>]+))?(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.voice.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "variable.other.speaker.vtt"
+            },
+            "5": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          }
+        },
+        {
+          "name": "meta.tag.lang.vtt",
+          "match": "(<)(lang)((?:\\.[\\w-]+)*)(?:\\s+([^>]+))?(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.lang.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "string.unquoted.lang.vtt"
+            },
+            "5": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          }
+        },
+        {
+          "name": "meta.tag.open.vtt",
+          "match": "(<)(c|ruby|rt)((?:\\.[\\w-]+)*)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.class.vtt"
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          }
+        },
+        {
+          "name": "meta.tag.close.vtt",
+          "match": "(</)(v|c|lang|ruby|rt|b|i|u)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.vtt"
+            },
+            "2": {
+              "name": "entity.name.tag.vtt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.vtt"
+            }
+          }
+        }
+      ]
+    },
+    "entities": {
+      "name": "constant.character.entity.vtt",
+      "match": "&(?:amp|lt|gt|nbsp|lrm|rlm);"
+    }
+  }
+}

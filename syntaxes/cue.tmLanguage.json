@@ -1,0 +1,236 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Cue Sheet",
+  "scopeName": "source.cue",
+  "patterns": [
+    {
+      "include": "#rem-line"
+    },
+    {
+      "include": "#catalog-command"
+    },
+    {
+      "include": "#isrc-command"
+    },
+    {
+      "include": "#file-command"
+    },
+    {
+      "include": "#track-command"
+    },
+    {
+      "include": "#index-command"
+    },
+    {
+      "include": "#flags-command"
+    },
+    {
+      "include": "#gap-command"
+    },
+    {
+      "include": "#general-command"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#unclosed-string"
+    },
+    {
+      "include": "#timestamp"
+    },
+    {
+      "include": "#number"
+    }
+  ],
+  "repository": {
+    "rem-line": {
+      "name": "comment.line.rem.cue",
+      "match": "(?i)^\\s*(REM)(?:\\s+(GENRE|DATE|DISCID|COMMENT|COMPOSER|DISCNUMBER|TOTALDISCS|CATALOG|LABEL|LEAD-OUT|RELEASEDATE|ACCURATERIPID|REPLAYGAIN_[A-Z_]+))?(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.rem.cue"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.rem.cue"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#string"
+            },
+            {
+              "name": "comment.line.rem.content.cue",
+              "match": ".+"
+            }
+          ]
+        }
+      }
+    },
+    "catalog-command": {
+      "name": "meta.command.catalog.cue",
+      "match": "(?i)^\\s*(CATALOG)\\s+(?:(\\d{13})|(\\S+))\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.command.cue"
+        },
+        "2": {
+          "name": "constant.numeric.catalog.cue"
+        },
+        "3": {
+          "name": "invalid.illegal.catalog.cue"
+        }
+      }
+    },
+    "isrc-command": {
+      "name": "meta.command.isrc.cue",
+      "match": "(?i)^\\s*(ISRC)\\s+(?:([A-Za-z]{2}[A-Za-z0-9]{3}\\d{7})|(\\S+))\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.command.cue"
+        },
+        "2": {
+          "name": "constant.other.isrc.cue"
+        },
+        "3": {
+          "name": "invalid.illegal.isrc.cue"
+        }
+      }
+    },
+    "file-command": {
+      "name": "meta.command.file.cue",
+      "match": "(?i)^\\s*(FILE)\\s+(\"[^\"]*\"|\\S+)\\s+(?:(BINARY|MOTOROLA|AIFF|WAVE|MP3|FLAC|OGG|APE|ALAC|OPUS|AAC|M4A|WAVPACK)|(\\S+))\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.file.cue"
+        },
+        "2": {
+          "name": "string.quoted.double.filename.cue"
+        },
+        "3": {
+          "name": "support.type.filetype.cue"
+        },
+        "4": {
+          "name": "invalid.illegal.filetype.cue"
+        }
+      }
+    },
+    "track-command": {
+      "name": "meta.command.track.cue",
+      "match": "(?i)^\\s*(TRACK)\\s+(?:(0[1-9]|[1-9]\\d)|(\\S+))\\s+(?:(AUDIO|CDG|MODE1/2048|MODE1/2352|MODE2/2336|MODE2/2352|CDI/2336|CDI/2352)|(\\S+))\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.track.cue"
+        },
+        "2": {
+          "name": "constant.numeric.track-number.cue"
+        },
+        "3": {
+          "name": "invalid.illegal.track-number.cue"
+        },
+        "4": {
+          "name": "support.type.track-mode.cue"
+        },
+        "5": {
+          "name": "invalid.illegal.track-mode.cue"
+        }
+      }
+    },
+    "index-command": {
+      "name": "meta.command.index.cue",
+      "match": "(?i)^\\s*(INDEX)\\s+(?:(\\d{2})|(\\S+))\\s+(?:(\\d{2,3}:[0-5]\\d:(?:[0-6]\\d|7[0-4]))|(\\S+))\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.control.index.cue"
+        },
+        "2": {
+          "name": "constant.numeric.index-number.cue"
+        },
+        "3": {
+          "name": "invalid.illegal.index-number.cue"
+        },
+        "4": {
+          "name": "constant.numeric.timestamp.cue"
+        },
+        "5": {
+          "name": "invalid.illegal.timestamp.cue"
+        }
+      }
+    },
+    "flags-command": {
+      "name": "meta.command.flags.cue",
+      "begin": "(?i)^\\s*(FLAGS)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.flags.cue"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "support.constant.flag.cue",
+          "match": "(?i)\\b(?:DCP|4CH|PRE|SCMS|DATA)\\b"
+        },
+        {
+          "name": "invalid.illegal.flag.cue",
+          "match": "\\S+"
+        }
+      ]
+    },
+    "gap-command": {
+      "name": "meta.command.gap.cue",
+      "match": "(?i)^\\s*(PREGAP|POSTGAP)\\s+(?:(\\d{2,3}:[0-5]\\d:(?:[0-6]\\d|7[0-4]))|(\\S+))\\s*$",
+      "captures": {
+        "1": {
+          "name": "keyword.control.gap.cue"
+        },
+        "2": {
+          "name": "constant.numeric.timestamp.cue"
+        },
+        "3": {
+          "name": "invalid.illegal.timestamp.cue"
+        }
+      }
+    },
+    "general-command": {
+      "match": "(?i)^\\s*(CDTEXTFILE|PERFORMER|SONGWRITER|TITLE)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.command.cue"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.double.cue",
+      "match": "(\")((?:\\\\.|[^\"\\\\])*)(\")",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.cue"
+        },
+        "2": {
+          "patterns": [
+            {
+              "name": "constant.character.escape.cue",
+              "match": "\\\\."
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.string.end.cue"
+        }
+      }
+    },
+    "unclosed-string": {
+      "name": "invalid.illegal.unclosed-string.cue",
+      "match": "\"[^\"]*$"
+    },
+    "timestamp": {
+      "name": "constant.numeric.timestamp.cue",
+      "match": "\\b\\d{2,3}:[0-5]\\d:(?:[0-6]\\d|7[0-4])\\b"
+    },
+    "number": {
+      "name": "constant.numeric.cue",
+      "match": "\\b\\d+\\b"
+    }
+  }
+}

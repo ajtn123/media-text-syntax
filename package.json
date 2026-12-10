@@ -1,0 +1,149 @@
+{
+  "name": "media-text-syntax",
+  "displayName": "Media & Subtitle",
+  "description": "Syntax highlighting for .ass/.ssa, .srt, .lrc, .cue, .m3u8/.m3u, and .vtt",
+  "version": "1.1.1",
+  "publisher": "aoicoco",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ass",
+    "ssa",
+    "srt",
+    "subrip",
+    "lrc",
+    "lyrics",
+    "cue",
+    "cuesheet",
+    "m3u8",
+    "m3u",
+    "hls",
+    "vtt",
+    "webvtt",
+    "subtitles",
+    "syntax highlighting"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "ass",
+        "aliases": [
+          "ASS",
+          "Advanced SubStation Alpha",
+          "SSA"
+        ],
+        "extensions": [
+          ".ass",
+          ".ssa"
+        ],
+        "configuration": "./language-configurations/ass.json"
+      },
+      {
+        "id": "srt",
+        "aliases": [
+          "SRT",
+          "SubRip Subtitle"
+        ],
+        "extensions": [
+          ".srt"
+        ],
+        "configuration": "./language-configurations/srt.json"
+      },
+      {
+        "id": "lrc",
+        "aliases": [
+          "LRC",
+          "Synchronized Lyrics"
+        ],
+        "extensions": [
+          ".lrc"
+        ],
+        "configuration": "./language-configurations/lrc.json"
+      },
+      {
+        "id": "cue",
+        "aliases": [
+          "CUE",
+          "Cue Sheet"
+        ],
+        "extensions": [
+          ".cue"
+        ],
+        "configuration": "./language-configurations/cue.json"
+      },
+      {
+        "id": "m3u8",
+        "aliases": [
+          "M3U8",
+          "HLS Playlist",
+          "M3U"
+        ],
+        "extensions": [
+          ".m3u8",
+          ".m3u"
+        ],
+        "firstLine": "^#EXTM3U\\b",
+        "configuration": "./language-configurations/m3u8.json"
+      },
+      {
+        "id": "vtt",
+        "aliases": [
+          "WebVTT",
+          "VTT"
+        ],
+        "extensions": [
+          ".vtt"
+        ],
+        "firstLine": "^\\uFEFF?WEBVTT\\b",
+        "configuration": "./language-configurations/vtt.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ass",
+        "scopeName": "source.ass",
+        "path": "./syntaxes/ass.tmLanguage.json"
+      },
+      {
+        "language": "srt",
+        "scopeName": "source.srt",
+        "path": "./syntaxes/srt.tmLanguage.json"
+      },
+      {
+        "language": "lrc",
+        "scopeName": "source.lrc",
+        "path": "./syntaxes/lrc.tmLanguage.json"
+      },
+      {
+        "language": "cue",
+        "scopeName": "source.cue",
+        "path": "./syntaxes/cue.tmLanguage.json"
+      },
+      {
+        "language": "m3u8",
+        "scopeName": "source.m3u8",
+        "path": "./syntaxes/m3u8.tmLanguage.json"
+      },
+      {
+        "language": "vtt",
+        "scopeName": "source.vtt",
+        "path": "./syntaxes/vtt.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "package": "pnpx @vscode/vsce package"
+  }
+}

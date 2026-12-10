@@ -1,0 +1,27 @@
+WEBVTT - Demo Captions
+Kind: captions
+Language: en-US
+
+NOTE
+This is a multi-line WebVTT comment block.
+
+STYLE
+::cue(.highlight) {
+  color: yellow;
+  font-weight: bold;
+}
+
+REGION
+id:top-banner
+width:60%
+lines:2
+regionanchor:50%,0%
+viewportanchor:50%,5%
+scroll:up
+
+intro-cue
+00:00:01.200 --> 00:00:04.800 align:center line:85%,end position:50%,center size:80%
+<v.highlight Alice>Welcome <00:00:02.100><b>aboard</b> &amp; enjoy the ride!</v>
+
+00:05.000 --> 00:08.500 region:top-banner vertical:rl
+<lang en><i>Next stop:</i> <c.highlight>Davis</c>.</lang>

@@ -1,0 +1,12 @@
+1
+00:00:01,200 --> 00:00:04,800 X1:100 X2:600 Y1:400 Y2:480
+{\an8}<B>Welcome aboard!</B>
+Next stop: {i}Davis{/i}.
+
+2
+00:00:05,000 --> 00:00:08,500
+<FONT COLOR="#00FFFF">All clear</FONT> — <u>unclosed tag stops at cue boundary
+
+3
+00:00:09,000 --> 00:00:11,000
+Clean next cue without bleed.

@@ -1,0 +1,264 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SubRip Subtitle",
+  "scopeName": "source.srt",
+  "patterns": [
+    {
+      "include": "#cue-index"
+    },
+    {
+      "include": "#timestamp-line"
+    },
+    {
+      "include": "#ass-override-in-srt"
+    },
+    {
+      "include": "#legacy-brace-tags"
+    },
+    {
+      "include": "#html-tags"
+    }
+  ],
+  "repository": {
+    "cue-index": {
+      "name": "constant.numeric.index.srt",
+      "match": "^\\s*\\d+\\s*$"
+    },
+    "timestamp-line": {
+      "name": "meta.timestamp.srt",
+      "match": "^\\s*(\\d{1,2}:\\d{2}:\\d{2}[,\\.]\\d{2,3})\\s*(-->)\\s*(\\d{1,2}:\\d{2}:\\d{2}[,\\.]\\d{2,3})(.*)$",
+      "captures": {
+        "1": {
+          "name": "constant.numeric.timestamp.start.srt"
+        },
+        "2": {
+          "name": "keyword.operator.arrow.srt"
+        },
+        "3": {
+          "name": "constant.numeric.timestamp.end.srt"
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "(?i)\\b(X1|X2|Y1|Y2)(:)(\\d+)\\b",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.srt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.srt"
+                },
+                "3": {
+                  "name": "constant.numeric.coordinate.srt"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ass-override-in-srt": {
+      "name": "meta.override.srt",
+      "match": "(\\{)(\\\\[a-zA-Z0-9]+(?:\\([^)]*\\)|[^}]*)?)(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.braces.begin.srt"
+        },
+        "2": {
+          "name": "support.function.override.srt"
+        },
+        "3": {
+          "name": "punctuation.section.braces.end.srt"
+        }
+      }
+    },
+    "legacy-brace-tags": {
+      "name": "meta.tag.legacy.srt",
+      "match": "(?i)(\\{)(/?[biu])(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.braces.begin.srt"
+        },
+        "2": {
+          "name": "entity.name.tag.srt"
+        },
+        "3": {
+          "name": "punctuation.section.braces.end.srt"
+        }
+      }
+    },
+    "html-tags": {
+      "patterns": [
+        {
+          "name": "markup.bold.srt",
+          "begin": "(?i)(<)(b)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "end": "(?i)(</)(b)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#html-tags"
+            },
+            {
+              "include": "#ass-override-in-srt"
+            }
+          ]
+        },
+        {
+          "name": "markup.italic.srt",
+          "begin": "(?i)(<)(i)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "end": "(?i)(</)(i)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#html-tags"
+            },
+            {
+              "include": "#ass-override-in-srt"
+            }
+          ]
+        },
+        {
+          "name": "markup.underline.srt",
+          "begin": "(?i)(<)(u)(>)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "end": "(?i)(</)(u)(>)|(?=^\\s*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#html-tags"
+            },
+            {
+              "include": "#ass-override-in-srt"
+            }
+          ]
+        },
+        {
+          "name": "meta.tag.font.srt",
+          "begin": "(?i)(<)(font)\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            }
+          },
+          "end": ">|$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          },
+          "patterns": [
+            {
+              "match": "(?i)\\b(color|face|size)\\s*(=)\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)",
+              "captures": {
+                "1": {
+                  "name": "entity.other.attribute-name.srt"
+                },
+                "2": {
+                  "name": "punctuation.separator.key-value.srt"
+                },
+                "3": {
+                  "name": "string.quoted.srt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "meta.tag.close.srt",
+          "match": "(?i)(</)(font|s|b|i|u)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          }
+        },
+        {
+          "name": "meta.tag.open.srt",
+          "match": "(?i)(<)(s)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.srt"
+            },
+            "2": {
+              "name": "entity.name.tag.srt"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.srt"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

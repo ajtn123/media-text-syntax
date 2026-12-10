@@ -1,0 +1,486 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Advanced SubStation Alpha",
+  "scopeName": "source.ass",
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#embedded-data-section"
+    },
+    {
+      "include": "#section-header"
+    },
+    {
+      "include": "#format-line"
+    },
+    {
+      "include": "#style-line"
+    },
+    {
+      "include": "#event-comment-line"
+    },
+    {
+      "include": "#event-line"
+    },
+    {
+      "include": "#key-value-line"
+    }
+  ],
+  "repository": {
+    "comment-line": {
+      "name": "comment.line.semicolon.ass",
+      "match": "^\\s*(;|!:).*$"
+    },
+    "embedded-data-section": {
+      "name": "meta.section.embedded-data.ass",
+      "begin": "(?i)^\\s*(\\[)(Fonts|Graphics)(\\])\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.section.begin.ass"
+        },
+        "2": {
+          "name": "entity.name.section.title.ass"
+        },
+        "3": {
+          "name": "punctuation.definition.section.end.ass"
+        }
+      },
+      "end": "(?=^\\s*\\[[^\\]]+\\]\\s*$)",
+      "patterns": [
+        {
+          "name": "meta.embedded-header.ass",
+          "match": "(?i)^\\s*(fontname|filename)(:)\\s*(.+)$",
+          "captures": {
+            "1": {
+              "name": "keyword.other.embedded.ass"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.ass"
+            },
+            "3": {
+              "name": "string.unquoted.filename.ass"
+            }
+          }
+        },
+        {
+          "name": "string.other.uuencode.ass",
+          "match": "^[!-_`a-zA-Z0-9]+$"
+        }
+      ]
+    },
+    "section-header": {
+      "name": "entity.name.section.ass",
+      "match": "^\\s*(\\[)([^\\]]+)(\\])\\s*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.section.begin.ass"
+        },
+        "2": {
+          "name": "entity.name.section.title.ass"
+        },
+        "3": {
+          "name": "punctuation.definition.section.end.ass"
+        }
+      }
+    },
+    "format-line": {
+      "name": "meta.format.ass",
+      "begin": "(?i)^\\s*(Format)(:)\\s*",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.format.ass"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ass"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "variable.parameter.field.ass",
+          "match": "[^,\\s][^,]*"
+        },
+        {
+          "name": "punctuation.separator.comma.ass",
+          "match": ","
+        }
+      ]
+    },
+    "style-line": {
+      "name": "meta.style.ass",
+      "begin": "(?i)^\\s*(Style)(:)\\s*([^,]*)(,)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.style.ass"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "3": {
+          "name": "entity.name.class.style.ass"
+        },
+        "4": {
+          "name": "punctuation.separator.comma.ass"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "name": "constant.other.color.ass",
+          "match": "&[Hh][0-9A-Fa-f]{6,8}&?"
+        },
+        {
+          "name": "constant.numeric.ass",
+          "match": "(?<![^,\\s])-?\\d+(?:\\.\\d+)?(?=,|\\s|$)"
+        },
+        {
+          "name": "punctuation.separator.comma.ass",
+          "match": ","
+        },
+        {
+          "name": "string.unquoted.font.ass",
+          "match": "[^,]+"
+        }
+      ]
+    },
+    "event-comment-line": {
+      "name": "meta.event.comment.ass",
+      "begin": "(?i)^\\s*(Comment)(:)\\s*(?:(Marked)(=))?(-?\\d+)\\s*(,)\\s*(\\d{1,2}:\\d{2}:\\d{2}\\.\\d{2})\\s*(,)\\s*(\\d{1,2}:\\d{2}:\\d{2}\\.\\d{2})\\s*(,)([^,]*)(,)([^,]*)(,)\\s*(-?\\d+)\\s*(,)\\s*(-?\\d+)\\s*(,)\\s*(-?\\d+)\\s*(,)([^,]*)(,)",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.line.event-type.ass"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.marked.ass"
+        },
+        "4": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "5": {
+          "name": "constant.numeric.layer.ass"
+        },
+        "6": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "7": {
+          "name": "constant.numeric.timestamp.start.ass"
+        },
+        "8": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "9": {
+          "name": "constant.numeric.timestamp.end.ass"
+        },
+        "10": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "11": {
+          "name": "entity.name.class.style.ass"
+        },
+        "12": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "13": {
+          "name": "variable.other.actor.ass"
+        },
+        "14": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "15": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "16": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "17": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "18": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "19": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "20": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "21": {
+          "name": "support.function.effect.ass"
+        },
+        "22": {
+          "name": "punctuation.separator.comma.ass"
+        }
+      },
+      "end": "$",
+      "contentName": "comment.line.dialogue.ass"
+    },
+    "event-line": {
+      "name": "meta.event.dialogue.ass",
+      "begin": "(?i)^\\s*(Dialogue|Picture|Sound|Movie|Command)(:)\\s*(?:(Marked)(=))?(-?\\d+)\\s*(,)\\s*(\\d{1,2}:\\d{2}:\\d{2}\\.\\d{2})\\s*(,)\\s*(\\d{1,2}:\\d{2}:\\d{2}\\.\\d{2})\\s*(,)([^,]*)(,)([^,]*)(,)\\s*(-?\\d+)\\s*(,)\\s*(-?\\d+)\\s*(,)\\s*(-?\\d+)\\s*(,)([^,]*)(,)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.event.ass"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.marked.ass"
+        },
+        "4": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "5": {
+          "name": "constant.numeric.layer.ass"
+        },
+        "6": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "7": {
+          "name": "constant.numeric.timestamp.start.ass"
+        },
+        "8": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "9": {
+          "name": "constant.numeric.timestamp.end.ass"
+        },
+        "10": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "11": {
+          "name": "entity.name.class.style.ass"
+        },
+        "12": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "13": {
+          "name": "variable.other.actor.ass"
+        },
+        "14": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "15": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "16": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "17": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "18": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "19": {
+          "name": "constant.numeric.margin.ass"
+        },
+        "20": {
+          "name": "punctuation.separator.comma.ass"
+        },
+        "21": {
+          "name": "support.function.effect.ass"
+        },
+        "22": {
+          "name": "punctuation.separator.comma.ass"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#drawing-mode"
+        },
+        {
+          "include": "#override-block"
+        },
+        {
+          "include": "#escape-sequence"
+        }
+      ]
+    },
+    "drawing-mode": {
+      "name": "meta.drawing.ass",
+      "begin": "(?=\\{[^}]*\\\\p[1-9]\\d*[^}]*\\})",
+      "end": "(?=\\{[^}]*\\\\p0(?:[^0-9]|$))|$",
+      "patterns": [
+        {
+          "include": "#override-block"
+        },
+        {
+          "include": "#drawing-commands"
+        }
+      ]
+    },
+    "drawing-commands": {
+      "patterns": [
+        {
+          "name": "keyword.operator.drawing.ass",
+          "match": "\\b[mnlbspc]\\b"
+        },
+        {
+          "name": "constant.numeric.coordinate.ass",
+          "match": "-?\\d+(?:\\.\\d+)?"
+        }
+      ]
+    },
+    "override-block": {
+      "name": "meta.override.ass",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.begin.ass"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.end.ass"
+        }
+      },
+      "patterns": [
+        {
+          "name": "meta.override.tag.clip.ass",
+          "begin": "(\\\\(?:i?clip))(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.override.ass"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.ass"
+            }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.ass"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#drawing-commands"
+            },
+            {
+              "name": "punctuation.separator.comma.ass",
+              "match": ","
+            }
+          ]
+        },
+        {
+          "name": "meta.override.tag.function.ass",
+          "begin": "(\\\\(?:t|move|pos|org|fad|fade|jitter))(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.override.ass"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.ass"
+            }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.ass"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#override-tags"
+            },
+            {
+              "name": "constant.numeric.ass",
+              "match": "-?\\d+(?:\\.\\d+)?"
+            },
+            {
+              "name": "punctuation.separator.comma.ass",
+              "match": ","
+            }
+          ]
+        },
+        {
+          "include": "#override-tags"
+        },
+        {
+          "name": "comment.block.inline.ass",
+          "match": "[^\\\\}]+"
+        }
+      ]
+    },
+    "override-tags": {
+      "patterns": [
+        {
+          "name": "meta.override.tag.color.ass",
+          "match": "(\\\\(?:[1-4]?c|[1-4]a|alpha))(&[Hh][0-9A-Fa-f]{2,8}&?)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.override.ass"
+            },
+            "2": {
+              "name": "constant.other.color.ass"
+            }
+          }
+        },
+        {
+          "name": "meta.override.tag.font.ass",
+          "match": "(\\\\fn|\\\\r)([^\\\\})]*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.override.ass"
+            },
+            "2": {
+              "name": "string.unquoted.tag-value.ass"
+            }
+          }
+        },
+        {
+          "name": "meta.override.tag.numeric.ass",
+          "match": "(\\\\(?:xbord|ybord|bord|xshad|yshad|shad|blur|be|fscx|fscy|fsc|fsp|fs|frx|fry|frz|fr|fax|fay|fe|an|a|kf|ko|kt|k|K|pbo|p|q|b|i|u|s))(-?\\d+(?:\\.\\d+)?)?",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.override.ass"
+            },
+            "2": {
+              "name": "constant.numeric.ass"
+            }
+          }
+        }
+      ]
+    },
+    "escape-sequence": {
+      "name": "constant.character.escape.ass",
+      "match": "\\\\[Nnh]"
+    },
+    "key-value-line": {
+      "name": "meta.property.ass",
+      "match": "^\\s*([^:;\\[]+?)(:)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.ass"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ass"
+        },
+        "3": {
+          "patterns": [
+            {
+              "name": "constant.language.boolean.ass",
+              "match": "(?i)^(?:yes|no|true|false)$"
+            },
+            {
+              "name": "constant.numeric.ass",
+              "match": "^-?\\d+(?:\\.\\d+)?$"
+            },
+            {
+              "name": "string.unquoted.value.ass",
+              "match": ".+"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

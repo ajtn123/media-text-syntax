@@ -1,0 +1,261 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "M3U8 / HLS Playlist",
+  "scopeName": "source.m3u8",
+  "patterns": [
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#extinf"
+    },
+    {
+      "include": "#ext-x-tag"
+    },
+    {
+      "include": "#ext-other-tag"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#uri"
+    }
+  ],
+  "repository": {
+    "header": {
+      "name": "keyword.control.header.m3u8",
+      "match": "^#EXTM3U\\b"
+    },
+    "extinf": {
+      "name": "meta.tag.extinf.m3u8",
+      "begin": "^(#EXTINF)(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.m3u8"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.m3u8"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "match": "\\G(-?\\d+(?:\\.\\d+)?)",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.duration.m3u8"
+            }
+          }
+        },
+        {
+          "match": "([a-zA-Z0-9_-]+)(=)(\"[^\"]*\")",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "string.quoted.double.m3u8"
+            }
+          }
+        },
+        {
+          "match": "(,)(.*)$",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.comma.m3u8"
+            },
+            "2": {
+              "name": "string.unquoted.title.m3u8"
+            }
+          }
+        }
+      ]
+    },
+    "ext-x-tag": {
+      "name": "meta.tag.hls.m3u8",
+      "begin": "^(#EXT-X-[A-Z0-9-]+)(?:(:))?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.hls.m3u8"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.m3u8"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#attribute-list"
+        },
+        {
+          "name": "constant.numeric.iso-date.m3u8",
+          "match": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})"
+        },
+        {
+          "name": "constant.language.enum.m3u8",
+          "match": "\\b(?:VOD|EVENT|YES|NO|NONE|AES-128|SAMPLE-AES|SAMPLE-AES-CTR|AUDIO|VIDEO|SUBTITLES|CLOSED-CAPTIONS|PART|MAP|TYPE-0|TYPE-1|SDR|HLG|PQ)\\b"
+        },
+        {
+          "name": "constant.numeric.byterange.m3u8",
+          "match": "\\b\\d+(?:@\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.float.m3u8",
+          "match": "-?\\d+(?:\\.\\d+)?"
+        },
+        {
+          "name": "punctuation.separator.comma.m3u8",
+          "match": ","
+        }
+      ]
+    },
+    "ext-other-tag": {
+      "name": "meta.tag.ext.m3u8",
+      "match": "^(#(?:EXT[A-Z0-9-]+|PLAYLIST))(:)?(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.directive.m3u8"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.m3u8"
+        },
+        "3": {
+          "name": "string.unquoted.value.m3u8"
+        }
+      }
+    },
+    "var-substitution": {
+      "name": "variable.other.substitution.m3u8",
+      "match": "(\\{\\$)([a-zA-Z0-9_-]+)(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.begin.m3u8"
+        },
+        "2": {
+          "name": "variable.other.name.m3u8"
+        },
+        "3": {
+          "name": "punctuation.definition.variable.end.m3u8"
+        }
+      }
+    },
+    "attribute-list": {
+      "patterns": [
+        {
+          "begin": "([A-Z0-9-]+)(=)(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.m3u8"
+            }
+          },
+          "end": "(\")|$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.m3u8"
+            }
+          },
+          "contentName": "string.quoted.double.m3u8",
+          "patterns": [
+            {
+              "include": "#var-substitution"
+            }
+          ]
+        },
+        {
+          "match": "([A-Z0-9-]+)(=)(0[xX][0-9A-Fa-f]+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "constant.numeric.hex.m3u8"
+            }
+          }
+        },
+        {
+          "match": "([A-Z0-9-]+)(=)(\\d+x\\d+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "constant.numeric.resolution.m3u8"
+            }
+          }
+        },
+        {
+          "match": "([A-Z0-9-]+)(=)(-?\\d+(?:\\.\\d+)?)(?=,|$)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "constant.numeric.m3u8"
+            }
+          }
+        },
+        {
+          "match": "([A-Z0-9-]+)(=)([^,\\s]+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.m3u8"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.m3u8"
+            },
+            "3": {
+              "name": "support.constant.value.m3u8"
+            }
+          }
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.number-sign.m3u8",
+      "match": "^#(?!EXT).*$"
+    },
+    "uri": {
+      "patterns": [
+        {
+          "name": "markup.underline.link.url.m3u8",
+          "begin": "^(?=(?:https?|rtmp|rtsp|file)://)",
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#var-substitution"
+            }
+          ]
+        },
+        {
+          "name": "string.unquoted.path.m3u8",
+          "begin": "^(?=[^#\\s])",
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#var-substitution"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

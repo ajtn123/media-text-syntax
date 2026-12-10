@@ -1,0 +1,23 @@
+{
+  "comments": {
+    "lineComment": "REM"
+  },
+  "brackets": [
+    [
+      "\"",
+      "\""
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "\"",
+      "close": "\""
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "\"",
+      "\""
+    ]
+  ]
+}
