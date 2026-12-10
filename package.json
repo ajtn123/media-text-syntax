@@ -1,12 +1,16 @@
 {
   "name": "media-text-syntax",
   "displayName": "Media & Subtitle",
-  "description": "Syntax highlighting for .ass/.ssa, .srt, .lrc, .cue, .m3u8/.m3u, and .vtt",
+  "description": "Syntax highlighting media and subtitle files.",
   "version": "1.1.1",
   "publisher": "aoicoco",
   "license": "MIT",
   "engines": {
     "vscode": "^1.150.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajtn123/media-text-syntax.git"
   },
   "categories": [
     "Programming Languages"
